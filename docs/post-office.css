@@ -1,0 +1,136 @@
+/* Winter stationery */
+:root{--wine:#822e37;--pine:#143f34;--gold:#dfae66;--paper:#fffaf0;--land:cubic-bezier(.16,1,.3,1);--press:cubic-bezier(.22,1.35,.36,1)}
+body{overflow-x:clip}
+button,a{touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #bb6921;outline-offset:5px}
+header :focus-visible,.pantry :focus-visible,.end :focus-visible{outline-color:#ffdb96}
+.progress{height:3px;background:#e5aa58;position:fixed;inset:0 0 auto;z-index:9;transform:scaleX(0);transform-origin:left}
+#motion{color:#fff2d8;font-size:13px;border:0;border-radius:0;display:flex;align-items:center;gap:7px;padding:0 3px;min-height:44px}
+#motion::before{content:"";width:14px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 2px, transparent 2px 5px);clip-path:polygon(0 30%,33% 30%,33% 0,66% 0,66% 20%,100% 20%,100% 80%,66% 80%,66% 100%,33% 100%,33% 70%,0 70%);color:#ffda94}
+#motion[aria-pressed=false]::before{clip-path:inset(40% 0)}
+nav{padding-block:10px;white-space:nowrap}
+.intro{padding-block:clamp(76px,9vw,122px);isolation:isolate}
+.intro h1{position:relative;font-size:clamp(48px,5.4vw,71px);margin:19px 0 38px}
+.intro h1 span{display:block;overflow:hidden}
+.intro h1 i{display:block;font-style:normal}
+.ink{position:absolute;width:83%;height:auto;left:0;bottom:-.31em;pointer-events:none}
+.mail{width:95%;position:relative;perspective:1100px;justify-self:center;container-type:inline-size;isolation:isolate}
+.envelope{inset:1% 0 -2%;position:absolute;background:linear-gradient(145deg,#326b58,#143f34);border:1px solid #183f36;transform:rotate(-8deg);box-shadow:0 14px 24px #40271024}
+.envelope:after,.envelope:before{position:absolute;content:"";inset:0;background:#11372f;clip-path:polygon(0 0,50% 57%,100% 0)}
+.envelope:after{background:#447863;clip-path:polygon(0 100%,51% 41%,100% 100%)}
+.delivery,.tilt,.flip{transform-style:preserve-3d}
+.delivery{transform:rotate(5deg)}
+.flip{position:relative}
+.is-back .flip{transform:rotateY(180deg)}
+.print,.reverse{margin:0;width:100%;transform:translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 28px #472e1f33,0 1px 2px #47311e29;padding:3.3cqw}
+.print figcaption{padding:3cqw 0 .5cqw;font-size:clamp(12px,3.7cqw,18px)}
+.window{position:relative;overflow:hidden;background:#294259}
+.stamp{position:absolute;right:-6%;top:-10%;width:26%;border-radius:50%;color:#983536;background:#fff1cd;box-shadow:1px 3px 6px #56101726;transform:rotate(13deg)}
+.reverse{position:absolute;inset:0;transform:rotateY(180deg) translateZ(1px);display:grid;grid-template-columns:66% 34%;padding:9% 7%;align-items:center;box-shadow:0 14px 28px #472e1f33;background:linear-gradient(#fff8e9,#fff8e9) padding-box,repeating-linear-gradient(45deg,#9a3637 0 10px,#fff8e9 10px 20px,#225242 20px 30px,#fff8e9 30px 40px) border-box;border:6px solid transparent}
+.letter{font:600 4.3cqw/1.7 Georgia,SimSun,serif}.letter p{margin-block:4cqw}
+.letter em{font:italic bold 5.8cqw/1.3 Georgia,serif;color:var(--wine)}
+.address{height:100%;border-left:1px solid #c9b083;padding-left:4cqw;display:flex;flex-direction:column;justify-content:center;font-size:3.3cqw}
+.address span{align-self:end;margin-bottom:9cqw;display:grid;place-items:center;background:var(--pine);color:#ffda94;font-size:9cqw;width:15cqw;height:18cqw;border:3px dashed var(--paper)}
+.address hr{width:100%;border:none;border-top:1px solid #c9b083;margin:2.8cqw 0}
+.turn{-webkit-tap-highlight-color:transparent;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:none;touch-action:manipulation}
+.turn span{white-space:nowrap;position:absolute;bottom:-15%;left:50%;display:flex;align-items:center;gap:9px;transform:translateX(-50%);padding:6px 19px;border:1px solid var(--wine);background:var(--wine);color:var(--paper);font-size:14px;border-radius:25px;box-shadow:0 3px #541523}
+.turn:active span{filter:brightness(1.12)}
+.turn span:after{content:'↻';font-size:20px;line-height:1}
+.turn:hover span,.turn:focus-visible span{background:#a74042}
+.turn:active span{box-shadow:none;bottom:-14.5%}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-8%;border-radius:50%;background:#fffbea;box-shadow:0 0 4px #fff6ca;opacity:0}
+section:not(.intro) small{display:flex;align-items:center;gap:12px}
+section:not(.intro) small:before{content:"✦";font-size:21px;line-height:1}
+.switch{display:inline-grid;grid-template-columns:repeat(4,1fr);position:relative;isolation:isolate;border-radius:32px;background:#efe1ca;gap:0;padding:4px}
+.switch button{min-height:44px;white-space:nowrap;border:none;line-height:1.3}
+.switch .cursor{position:absolute;border-radius:32px;background:var(--pine);z-index:-1;top:4px;bottom:4px;left:4px;width:calc(25% - 2px);transform:translateX(var(--position))}
+.switch:has(.cursor) button{background:none}
+.switch button[aria-pressed=false]:hover{color:#922434;text-decoration:underline;text-underline-offset:5px}
+.comparison figure{min-width:0}
+.frame{display:grid;overflow:hidden;border-radius:8px;isolation:isolate}
+.frame img{grid-area:1/1;border-radius:0}
+#feedback{font-size:14px;color:var(--wine);margin:0 0 12px}
+.pantry{position:relative;color:#fff6e5;display:grid;grid-template-columns:28% auto;gap:7%;align-items:center;border:0;background:var(--pine);box-shadow:0 0 0 100vmax var(--pine);clip-path:inset(0 -100vmax)}
+.pantry h2,.pantry small,.pantry b,.pantry a:hover{color:#ffdb98}
+.pantry h2{font-size:clamp(25px,3.25vw,37px)}
+.pantry a{text-wrap:balance;border-color:#c9cba875!important;gap:10px}
+.pantry b{min-width:5.8em}
+.pouring{text-align:center;color:#f7d7a6;font:italic 18px Georgia,serif}
+.glass{display:block;margin:auto;width:100%;max-width:260px}
+.cards{margin-block:50px;gap:6%}
+.cards figure{transform-origin:50% 85%}
+.cards figure:first-child{transform:rotate(-3deg)}
+.cards figure+figure{transform:rotate(3deg)}
+.cards a{display:block;cursor:zoom-in}
+.cards a img{box-shadow:0 12px 25px #55362625}
+.viewer{width:min(90vw,540px);padding:0;background:transparent;border:none;max-height:96vh;max-height:96dvh;overflow:visible}
+.viewer::backdrop{background:#112c27e8}
+.viewer img{width:100%;height:77vh;height:77dvh;object-fit:contain}
+.viewer button{display:block;min-height:44px;line-height:1;background:var(--paper);border:0;box-shadow:0 3px 12px #143f3433}
+.viewer form button{position:absolute;right:0;top:-8px;font:27px/1 Georgia;width:44px;padding:0;text-align:center;color:var(--wine)}
+.other{margin:12px auto 0}
+html:has(.viewer[open]){overflow:hidden}
+@media(max-width:720px){
+ nav{gap:13px;padding-block:6px}
+ #motion{font-size:12px}
+ .intro{padding:38px 0 78px;gap:42px}
+ .intro h1{font-size:clamp(44px,12vw,58px);margin:14px 0 26px;width:fit-content}
+ .ink{width:80%}.byline{margin-top:15px;font-size:12px}
+ .mail{width:83%;max-width:390px;margin:auto}
+ .turn span{bottom:-17%}.turn:active span{bottom:-18%}
+ .switch{display:grid;width:100%}
+ .pantry{display:flex;flex-direction:column;gap:20px}
+ .pouring{display:flex;flex-direction:column;align-items:center;font-size:15px}
+ .glass{width:138px}
+ .cards{gap:5%;margin-block:32px}
+ .cards figcaption{font-size:10px}
+ .caption strong{font-size:18px}
+}
+@media(max-width:380px){nav{width:94%;gap:9px}.mark{font-size:clamp(14px,4.8vw,18px)}#motion::before{display:none}.turn span{bottom:-20%}.turn:active span{bottom:-21%}}
+/* Each animation starts from readable, static markup. */
+.motion .flip{transition:transform .78s cubic-bezier(.62,.05,.19,1.07)}
+.motion .turn span:after{transition:transform .52s var(--press)}
+.motion .is-back .turn span:after{transform:rotate(-180deg)}
+.motion .on-screen .snow i{animation-name:drift;animation-iteration-count:infinite;animation-timing-function:linear}
+.motion .is-back .snow i{animation-play-state:paused}
+@keyframes drift{
+  0%{transform:translate3d(-3cqw,0,0);opacity:0}
+  16%{opacity:.86}
+  54%{transform:translate3d(2cqw,41cqw,0);opacity:.48}
+  100%{transform:translate3d(-1cqw,84cqw,0);opacity:0}
+}
+.motion .switch .cursor{transition:transform .48s cubic-bezier(.35,1.32,.47,1)}
+.motion [data-scene]{transition:color .18s}
+.motion .comparison.arrived figure{animation:unveil .85s var(--land) backwards}
+.motion .comparison.arrived figure+figure{animation-delay:.13s}
+@keyframes unveil{from{clip-path:inset(0 0 97%);transform:translateY(14px)}to{clip-path:inset(0);transform:translateY(0)}}
+.motion .pantry.arrived .pour{animation:fill 1.45s cubic-bezier(.34,.03,.19,1) backwards}
+.motion .pantry.arrived .zest{animation:draw .85s .62s var(--land) backwards}
+.motion .pantry.on-screen .bubbles{animation:fizz 3.9s .5s infinite linear}
+@keyframes fill{0%{transform:translateY(165px)}78%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes draw{from{stroke-dasharray:200;stroke-dashoffset:200}to{stroke-dasharray:200;stroke-dashoffset:0}}
+@keyframes fizz{0%{transform:translateY(23px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(-15px);opacity:0}}
+.motion .pantry .table a{transition:color .25s,transform .5s var(--land)}
+.motion .pantry .table a:is(:hover,:focus-visible){transform:translateX(6px)}
+.motion .cards a{transition:transform .52s var(--land)}
+.motion .cards a:is(:hover,:focus-visible){transform:translateY(-8px) rotate(1deg)}
+.motion .end.arrived img{animation:seal .7s var(--press) backwards}
+@keyframes seal{from{transform:rotate(-13deg) scale(.78)}to{transform:none}}
+@keyframes part-left{from{transform:translate(45%,8%) rotate(7deg)}to{transform:rotate(-3deg)}}
+@keyframes part-right{from{transform:translate(-45%,4%) rotate(-4deg)}to{transform:rotate(3deg)}}
+@supports (animation-timeline:view()) {
+  .motion .progress{animation:track auto linear both;animation-timeline:scroll(root)}
+  .motion .cards{view-timeline:--unfold block}
+  .motion .cards figure{animation:part-left auto linear both;animation-timeline:--unfold;animation-range:entry 0% entry 65%}
+  .motion .cards figure+figure{animation-name:part-right}
+  .motion .mail{animation:leave auto linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes leave{to{translate:0 -8%;rotate:-6deg}}
+  @keyframes track{to{transform:scaleX(1)}}
+}
+@supports not (animation-timeline:view()){
+  .motion .cards.arrived figure{animation:part-left .95s var(--land) backwards}
+  .motion .cards.arrived figure+figure{animation-name:part-right}
+}
+.cards:focus-within figure{animation:none!important}
