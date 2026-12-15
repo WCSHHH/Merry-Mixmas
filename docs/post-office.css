@@ -52,13 +52,11 @@ section:not(.intro) small:before{content:"✦";font-size:21px;line-height:1}
 .frame{display:grid;overflow:hidden;border-radius:8px;isolation:isolate}
 .frame img{grid-area:1/1;border-radius:0}
 #feedback{font-size:14px;color:var(--wine);margin:0 0 12px}
-.pantry{position:relative;color:#fff6e5;display:grid;grid-template-columns:28% auto;gap:7%;align-items:center;border:0;background:var(--pine);box-shadow:0 0 0 100vmax var(--pine);clip-path:inset(0 -100vmax)}
+.pantry{position:relative;color:#fff6e5;display:grid;grid-template-columns:36% minmax(0,1fr);gap:7%;align-items:center;border:0;background:var(--pine);box-shadow:0 0 0 100vmax var(--pine);clip-path:inset(0 -100vmax)}
 .pantry h2,.pantry small,.pantry b,.pantry a:hover{color:#ffdb98}
 .pantry h2{font-size:clamp(25px,3.25vw,37px)}
 .pantry a{text-wrap:balance;border-color:#c9cba875!important;gap:10px}
 .pantry b{min-width:5.8em}
-.pouring{text-align:center;color:#f7d7a6;font:italic 18px Georgia,serif}
-.glass{display:block;margin:auto;width:100%;max-width:260px}
 .cards{margin-block:50px;gap:6%}
 .cards figure{transform-origin:50% 85%}
 .cards figure:first-child{transform:rotate(-3deg)}
@@ -81,9 +79,6 @@ html:has(.viewer[open]){overflow:hidden}
  .mail{width:83%;max-width:390px;margin:auto}
  .turn span{bottom:-17%}.turn:active span{bottom:-18%}
  .switch{display:grid;width:100%}
- .pantry{display:flex;flex-direction:column;gap:20px}
- .pouring{display:flex;flex-direction:column;align-items:center;font-size:15px}
- .glass{width:138px}
  .cards{gap:5%;margin-block:32px}
  .cards figcaption{font-size:10px}
  .caption strong{font-size:18px}
@@ -106,12 +101,6 @@ html:has(.viewer[open]){overflow:hidden}
 .motion .comparison.arrived figure{animation:unveil .85s var(--land) backwards}
 .motion .comparison.arrived figure+figure{animation-delay:.13s}
 @keyframes unveil{from{clip-path:inset(0 0 97%);transform:translateY(14px)}to{clip-path:inset(0);transform:translateY(0)}}
-.motion .pantry.arrived .pour{animation:fill 1.45s cubic-bezier(.34,.03,.19,1) backwards}
-.motion .pantry.arrived .zest{animation:draw .85s .62s var(--land) backwards}
-.motion .pantry.on-screen .bubbles{animation:fizz 3.9s .5s infinite linear}
-@keyframes fill{0%{transform:translateY(165px)}78%{transform:translateY(-5px)}100%{transform:translateY(0)}}
-@keyframes draw{from{stroke-dasharray:200;stroke-dashoffset:200}to{stroke-dasharray:200;stroke-dashoffset:0}}
-@keyframes fizz{0%{transform:translateY(23px);opacity:0}30%,70%{opacity:1}100%{transform:translateY(-15px);opacity:0}}
 .motion .pantry .table a{transition:color .25s,transform .5s var(--land)}
 .motion .pantry .table a:is(:hover,:focus-visible){transform:translateX(6px)}
 .motion .cards a{transition:transform .52s var(--land)}
@@ -134,3 +123,41 @@ html:has(.viewer[open]){overflow:hidden}
   .motion .cards.arrived figure+figure{animation-name:part-right}
 }
 .cards:focus-within figure{animation:none!important}
+/* One keepsake: a print and a handwritten substitution slip. */
+.pantry-art{position:relative;isolation:isolate;perspective:1000px;margin-inline:auto;width:min(100%,306px);container-type:inline-size}
+.illustration{position:relative;z-index:1;transform-origin:50% 90%;transform:rotate(-4deg);padding:3.3%;background:#fff9eb;box-shadow:0 4px 9px #071f1a59,0 17px 26px #082c2444;overflow:hidden}
+.illustration img{display:block;aspect-ratio:4/5}
+.illustration:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,#fff0c451 48%,#fff9df14 56%,transparent 65%);transform:translateX(110%);pointer-events:none}
+.pantry-art figcaption{margin:-28px auto 0;padding:49px 14px 17px;width:96%;transform:translateX(5%) rotate(3deg);color:#452e25;background:linear-gradient(#f7e6bd 28px,#fff2d2 66px);box-shadow:0 9px 15px #09241e47;font-size:clamp(12px,4.5cqw,14px);line-height:1.4;letter-spacing:0}
+.slip-head{display:flex;align-items:baseline;justify-content:space-between;color:#8c3038;font:700 1.13em Georgia,SimSun,serif;padding-bottom:8px;border-bottom:1px dashed #b49463}
+.slip-head em{font-size:1.22em}
+.slip-amounts{display:grid;grid-template-columns:1fr 1.65fr 1fr;text-align:center;margin-top:9px}
+.slip-amounts span+span{border-left:1px solid #debc88}
+.slip-amounts strong{display:block;font:bold italic 1.45em/1.25 Georgia,serif;color:#8c3038}
+.pantry .table span{text-wrap:pretty}
+@media(min-width:721px) and (max-width:900px){
+  .pantry-art figcaption{width:104%;transform:translateX(1%) rotate(3deg);padding-inline:8px}
+  .pantry-copy{font-size:16px}
+}
+@media(max-width:720px){
+ .pantry{grid-template-columns:minmax(0,1fr);gap:0}
+ .pantry-copy{display:contents}
+ .pantry-art{grid-row:4;margin:28px auto 13px;width:min(80%,255px)}
+ .pantry-art figcaption{padding-inline:9px;width:104%;transform:rotate(3deg)}
+ .pantry-copy .table{margin-bottom:0}
+}
+.motion .pantry-art.arrived .illustration{animation:lay-print .88s cubic-bezier(.18,.89,.28,1.12) backwards}
+.motion .pantry-art.arrived figcaption{animation:pull-note .86s .31s cubic-bezier(.22,.87,.25,1.1) backwards}
+.motion .pantry-art.arrived .illustration:after{animation:paper-light 1.12s .21s ease-in-out backwards}
+@keyframes lay-print{
+ from{transform:translate(-9%,10%) rotate(-13deg) rotateY(-28deg);opacity:0}
+ 60%{opacity:1}
+ to{transform:rotate(-4deg)}
+}
+@keyframes pull-note{
+ from{transform:translate(-1%,-87%) rotate(-5deg) scale(.86)}
+}
+@keyframes paper-light{
+ from{transform:translateX(-110%)}
+ to{transform:translateX(110%)}
+}

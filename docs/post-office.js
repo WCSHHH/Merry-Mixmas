@@ -51,7 +51,7 @@
       'px;aspect-ratio:1;animation-duration:' + (5+i%6) + 's;animation-delay:-' + ((i*3.39)%10) + 's';
     $('.snow').append(flake);
   }
-  const sections = [intro, $('.comparison'), $('.pantry'), $('.cards'), $('.end')];
+  const sections = [intro, $('.comparison'), $('.pantry-art'), $('.cards'), $('.end')];
   if ('IntersectionObserver' in window) {
     const watch = new IntersectionObserver(entries => entries.forEach(entry => {
       entry.target.classList.toggle('on-screen', entry.isIntersecting);
