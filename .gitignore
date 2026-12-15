@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+.env*
+*.pem
+*.key
+*.zip
+node_modules/
+.codex/

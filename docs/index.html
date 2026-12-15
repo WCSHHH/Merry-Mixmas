@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c292f">
+  <meta name="description" content="选口味、度数和场景，调一杯适合今晚的圣诞饮品。">
+  <meta property="og:title" content="Merry Mixmas · 圣诞微醺研究所">
+  <meta property="og:description" content="选口味、度数和场景，找到今晚想调的一杯。每款都有家用替代版。">
+  <title>Merry Mixmas · 圣诞微醺研究所</title>
+  <meta property="og:image" content="https://wcshhh.github.io/Merry-Mixmas/assets/cover.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="WCSHHH">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%231e4235'/%3E%3Cpath fill='none' stroke='%23f5dbab' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M9 13h22L20 25zm11 12v6m-5 0h10m-2-20 4-4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mixmas.css">
+  <script src="recipes.js" defer></script>
+  <script src="variations.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="convenience.js" defer></script>
+  <script src="postcards.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="Merry Mixmas，返回顶部">
+        <span class="brand-icon" data-icon="cocktail"></span>
+        <strong lang="en">Merry Mixmas</strong>
+      </a>
+      <nav class="nav" aria-label="网页导航">
+        <a class="nav-active" href="./">圣诞调饮</a>
+        <button class="nav-button" type="button" data-open="guide">调酒小抄</button>
+        <a class="project-link" href="story.html">设计手记</a>
+      </nav>
+      <button class="saved-button" type="button" data-open="saved"><span data-icon="heart"></span><span class="saved-label">我的收藏</span><span id="saved-count" hidden></span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="branch" aria-hidden="true"><svg width="90" height="42" viewBox="0 0 90 42" fill="none">
+ <g fill="#8fb994" stroke="#efd9a1" stroke-width="1"><path d="M43 29Q32 23 23 27Q22 16 5 13Q18 11 17 3Q28 14 34 9Q34 18 43 29Z"/><path d="M47 29Q58 23 67 27Q68 16 85 13Q72 11 73 3Q62 14 56 9Q56 18 47 29Z"/></g><path d="M14 14L44 28 76 14" stroke="#ffe3ac"/><g fill="#e56451" stroke="#f2cf8e"><circle cx="40" cy="26" r="6"/><circle cx="51" cy="24" r="6"/><circle cx="47" cy="33" r="6"/></g></svg></div>
+        <p class="edition">圣诞微醺研究所</p>
+        <h1 id="hero-title" lang="en">Merry <em>Mixmas</em></h1>
+        <p class="hero-copy">今年圣诞，微醺 have fun!</p>
+        <button type="button" class="hero-action" data-open="preferences" aria-haspopup="dialog">开始调酒 <span aria-hidden="true">→</span></button>
+        <span class="stars" aria-hidden="true"></span>
+      </div>
+      <img class="hero-art" src="assets/hero.jpg" srcset="assets/hero-mobile.jpg 744w, assets/hero.jpg 1536w" sizes="(max-width: 540px) 100vw, 660px" alt="" width="1536" height="1024" fetchpriority="high">
+    </section>
+
+    <section class="workspace is-awaiting-recipe" id="mix" aria-label="圣诞配方生成器">
+      <dialog id="preferences" aria-labelledby="options-title">
+      <form class="panel options-panel" id="mix-form">
+        <div class="section-head">
+          <span class="section-icon options-icon" data-icon="sliders"></span>
+          <div>
+            <h2 id="options-title">定制你的圣诞饮品</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-button dismiss" aria-label="关闭选项" data-icon="close"></button>
+        <div id="choice-groups"></div>
+        <div class="form-actions">
+          <button class="primary-button" type="submit" aria-controls="recipe-panel"><span data-icon="sparkles"></span> 生成我的配方</button>
+          <button class="shuffle-button" id="shuffle" type="button"><span data-icon="shuffle"></span> 给我灵感</button>
+        </div>
+        <p id="inspiration-note" class="inspiration-note" hidden>已为你换好口味，点击「生成我的配方」揭晓。</p>
+      </form>
+
+      </dialog>
+      <div class="recipe-output" id="recipe-output" hidden>
+        <article class="panel result-panel" id="recipe-panel" aria-labelledby="recipe-title">
+          <div class="section-head result-head">
+            <span class="section-icon result-icon" data-icon="gift"></span>
+            <div>
+              <h2>你的专属配方</h2>
+              <p id="result-note"></p>
+            </div>
+            <button class="remix" data-open="preferences" aria-haspopup="dialog">重新选</button>
+          </div>
+          <div id="recipe-result"></div>
+        </article>
+        <div class="recipe-output-actions">
+          <button class="postcard-button" type="button" aria-haspopup="dialog"><span data-icon="postcard"></span> 保存明信片</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <a class="footer-brand" href="story.html">设计手记 <span aria-hidden="true">↗</span></a>
+      <p class="footer-disclaimer">饮酒后请勿驾驶。未成年人请勿饮酒。</p>
+      <a class="credits" href="story.html#credits">插画及部分文案由 AI 生成 · 使用说明</a>
+    </div>
+  </footer>
+
+  <dialog id="guide" class="dialog" aria-labelledby="guide-title">
+    <div class="dialog-header">
+      <div class="section-head">
+        <span class="section-icon options-icon" data-icon="book"></span>
+        <div><h2 id="guide-title">调酒小抄</h2><p>量对比例，把一杯调平衡。</p></div>
+      </div>
+      <form method="dialog"><button class="icon-button" value="close" type="submit" aria-label="关闭调酒小抄" data-icon="close"></button></form>
+    </div>
+    <div class="guide-body">
+      <h3>杯中度数怎么算？</h3>
+      <p>把每种含酒精材料的用量乘以瓶标度数，得到纯酒精体积。把它们相加，再除以所有液体的总体积和估计融冰量之和。配方卡同时显示估算时采用的融冰量。</p>
+      <p class="guide-formula">杯中 ABV ≈ 纯酒精体积 ÷（液体总体积 + 估计融冰量）× 100%</p>
+      <p>冰块大小、摇搅时间和酒的实际瓶标都会改变结果。热饮按混合时的用量估算。无酒精档请使用标示无酒精的材料。杯中度数也与一杯摄入的酒精量不同，配方卡另列纯酒精克数供参考。</p>
+      <h3>便利店怎么挑</h3>
+      <p>便利店版按常见包装饮料设计。无糖茶、100% 果汁、有糖汽水与无糖苏打各有用途，挑选时请看配料表和瓶标酒精度。酒水会随门店及地区变化。</p>
+      <h3>在家准备糖浆</h3>
+      <p><b>原味糖浆</b>用等重量的白砂糖和热水搅至溶解，放凉后使用。<b>蜂蜜糖浆</b>用等重量蜂蜜和温水拌匀。<b>迷迭香糖浆</b>可在约 100 毫升温热的原味糖浆中浸一小枝迷迭香，约 5 分钟后试味并滤出。</p>
+      <p><b>肉桂糖浆</b>可将半根肉桂棒放入 100 毫升温热的原味糖浆中，浸约 8 分钟后试味滤出。<b>姜糖浆</b>可用 90 毫升原味糖浆与 10 毫升鲜姜汁拌匀。</p>
+      <p>蔓越莓汁、石榴汁按无额外添加糖的 100% 果汁设计。果汁酸甜随品牌和批次变化，先按量杯调一杯，再尝味。酸得扎口时加 2–3 毫升糖浆，偏甜时加 2–3 毫升原配方所用的柠檬汁或青柠汁。改动用量后，原度数估算也会变化。</p>
+      <h3>经典酒型参考</h3>
+      <p>节日配方在经典结构上调整了香气、甜酸和稀释。可对照国际调酒师协会的经典配方。</p>
+      <ul class="reference-links">
+        <li><a href="https://iba-world.com/iba-cocktail/daiquiri/" target="_blank" rel="noopener noreferrer">Daiquiri</a></li>
+        <li><a href="https://iba-world.com/iba-cocktail/mojito/" target="_blank" rel="noopener noreferrer">Mojito</a></li>
+        <li><a href="https://iba-world.com/iba-cocktail/old-fashioned/" target="_blank" rel="noopener noreferrer">Old Fashioned</a></li>
+        <li><a href="https://iba-world.com/iba-cocktail/espresso-martini/" target="_blank" rel="noopener noreferrer">Espresso Martini</a></li>
+         <li><a href="https://iba-world.com/iba-cocktail/dry-martini/" target="_blank" rel="noopener noreferrer">Dry Martini</a></li>
+         <li><a href="https://iba-world.com/iba-cocktail/alexander/" target="_blank" rel="noopener noreferrer">Alexander</a></li>
+         <li><a href="https://iba-world.com/iba-cocktail/irish-coffee/" target="_blank" rel="noopener noreferrer">Irish Coffee</a></li>
+         <li><a href="https://iba-world.com/iba-cocktail/manhattan/" target="_blank" rel="noopener noreferrer">Manhattan</a></li>
+      </ul>
+      <h3>便利店商品类别参考</h3>
+      <ul class="reference-links">
+        <li><a href="https://www.familymart.com.cn/brand/" target="_blank" rel="noopener noreferrer">中国全家</a></li>
+        <li><a href="https://chongqing.chinalawson.com.cn/products/category?cid=8&amp;page=3" target="_blank" rel="noopener noreferrer">重庆罗森饮品</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog id="saved" class="dialog saved-dialog" aria-labelledby="saved-title">
+    <div class="dialog-header">
+      <div class="section-head">
+        <span class="section-icon result-icon" data-icon="heart"></span>
+        <div><h2 id="saved-title">我的收藏</h2><p>留住下次还想调的那一杯。</p></div>
+      </div>
+      <form method="dialog"><button class="icon-button" value="close" type="submit" aria-label="关闭我的收藏" data-icon="close"></button></form>
+    </div>
+    <div id="saved-list"></div>
+  </dialog>
+
+  <dialog id="postcard" class="dialog postcard-dialog" aria-labelledby="postcard-title">
+    <div class="dialog-header">
+      <div class="section-head">
+        <span class="section-icon result-icon" data-icon="postcard"></span>
+        <h2 id="postcard-title">保存明信片</h2>
+      </div>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="关闭明信片" data-icon="close"></button></form>
+    </div>
+    <div class="postcard-layout">
+      <div class="postcard-controls">
+        <fieldset class="postcard-styles">
+          <legend>明信片样式</legend>
+          <label><input type="radio" name="postcard-style" value="recipe" checked> 配方纪念卡</label>
+          <label><input type="radio" name="postcard-style" value="social"> 社交明信片</label>
+        </fieldset>
+        <div id="postcard-message-field" class="postcard-message" hidden>
+          <label for="postcard-message">写给朋友，或留给自己</label>
+          <textarea id="postcard-message" rows="4" maxlength="120" aria-describedby="postcard-count" placeholder="愿今晚有微光，也有好心情。"></textarea>
+          <small id="postcard-count">0 / 120</small>
+        </div>
+      </div>
+      <div class="postcard-preview">
+        <img id="postcard-image" alt="明信片预览" hidden>
+        <p id="postcard-status" role="status"></p>
+      </div>
+    </div>
+    <div class="postcard-actions">
+      <p>可长按预览保存。<br>分享时请保留 AI 标识。</p>
+      <button class="primary-button" id="postcard-save" type="button" disabled>保存图片</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <span class="sr-only" id="result-announcement" aria-live="polite"></span>
+</body>
+</html>
