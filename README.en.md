@@ -12,7 +12,7 @@ The app runs in Chinese. Choose **开始调酒** to start, **无酒精** for a z
 | --- | --- | --- |
 | [Spiced apple, zero proof](https://wcshhh.github.io/Merry-Mixmas/?flavor=spice&level=zero&scene=solo&version=original#recipe-panel) | [Cranberry fizz, convenience store](https://wcshhh.github.io/Merry-Mixmas/?flavor=fruit&level=light&scene=friends&version=store#recipe-panel) | [Pomegranate tonic, home pantry](https://wcshhh.github.io/Merry-Mixmas/?flavor=fruit&level=light&scene=solo&version=home#recipe-panel) |
 
-## Design case study
+## Design case study · Christmas in a Glass
 
 <table>
 <tr><td width="33%"><img src="portfolio/home.jpg" alt="Christmas landing screen"></td><td width="33%"><img src="portfolio/drink.jpg" alt="Pomegranate tonic recipe"></td><td width="33%"><img src="portfolio/wish.jpg" alt="Postcard editor"></td></tr>
@@ -34,13 +34,13 @@ An early version sometimes suggested the same drink after a change of scene. Fou
 
 Sweet vermouth contributes a wine base, botanical aromas and sweetness. In the home version of the pomegranate tonic, dry red wine, orange peel tea and brown sugar syrup take on those roles. Each drink has an original, home and convenience-store version with its own measurements and estimated strength. That gives 192 ingredient lists. Packaging and ingredient availability vary. The recipes have not all been taste-tested.
 
-### Draw the same drink for two moments
+[![Christmas in a Glass · Open the interactive design notes](portfolio/story.jpg)](https://wcshhh.github.io/Merry-Mixmas/story.html)
 
-| Reading a recipe | Sending a greeting |
-| --- | --- |
-| ![A ruby drink against a cool blue background](docs/assets/recipes/ruby-vermouth.jpg) | ![A snowy window and soft lights around the same drink](docs/assets/postcards/ruby-vermouth.jpg) |
+[Try the four occasions in the design notes](https://wcshhh.github.io/Merry-Mixmas/story.html#choice). Keep the flavor fruity and the alcohol light. For a quiet film night, twist an orange peel over a pomegranate tonic. For a party, wait until everyone arrives to top the pineapple rum drinks with soda. The illustration, mixing tip and recipe link change together.
 
-A muted background keeps the glass legible on a small screen. The postcard illustration adds warm lights and softer focus. The recipe card carries quantities and steps. The greeting card uses that space for tasting notes and a personal message.
+### Keep a taste of Christmas
+
+Save the measurements and steps for the next batch, or write a few lines of your own on an illustrated postcard.
 
 ## Implementation
 
