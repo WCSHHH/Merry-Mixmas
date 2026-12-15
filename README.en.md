@@ -4,7 +4,7 @@
 
 **[Find a drink ↗](https://wcshhh.github.io/Merry-Mixmas/)** · [Interactive design notes in Chinese](https://wcshhh.github.io/Merry-Mixmas/story.html) · [中文](README.md) · [Credits and use](NOTICE.md)
 
-Pick a flavor, a strength and an occasion. Save the recipe for next time, then write a holiday note to a friend across the table, a colleague at the next desk or yourself.
+Turn on the Christmas lights and twist a strip of orange peel over the ice. Choose a flavor, a strength and an occasion, then mix a drink with what you have on hand. Save a recipe card for next time or send a holiday wish to a friend.
 
 The app runs in Chinese. Choose **开始调酒** to start, **无酒精** for a zero-proof drink, then **生成我的配方** to reveal it. Scroll past the instructions to **保存明信片** to make a card. No sign-in required.
 

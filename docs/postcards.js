@@ -336,7 +336,7 @@ async function refreshPostcard() {
     card.blob = blob;
     card.style = style;
     postcardImage.src = card.previewUrl;
-    postcardImage.alt = card.recipe.name + (social ? '社交明信片预览' : '配方纪念卡预览');
+    postcardImage.alt = card.recipe.name + (social ? '圣诞明信片预览' : '配方纪念卡预览');
     postcardImage.hidden = false;
     postcardStatus.textContent = '';
     postcardSave.disabled = false;
@@ -365,7 +365,7 @@ postcardSave.addEventListener('click', () => {
   const url = URL.createObjectURL(card.blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `${card.recipe.name} · ${card.style === 'social' ? '社交明信片' : '配方纪念卡'}.png`;
+  link.download = `${card.recipe.name} · ${card.style === 'social' ? '圣诞明信片' : '配方纪念卡'}.png`;
   document.body.append(link);
   link.click();
   link.remove();

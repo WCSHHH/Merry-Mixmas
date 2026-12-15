@@ -89,8 +89,10 @@
     play($('.stamp'),[{transform:'rotate(-12deg) scale(1.9)',opacity:0},{transform:'rotate(15deg) scale(.88)',opacity:1,offset:.62},{transform:'rotate(13deg) scale(1)',opacity:1}],440,490);
   }
   const drinks = {
-    friends:['cranberry-fizz','红莓雪松气泡'],date:['rose-orange-spritz','橙花桃红小气泡'],
-    solo:['ruby-vermouth','橙灯石榴汤力'],party:['pineapple-rum-cooler','菠萝朗姆雪花杯']
+    friends:['cranberry-fizz','红莓雪松气泡','轻拍一枝迷迭香，放进酸甜的蔓越莓气泡里。凑近杯口，像闻到了一小片松林。'],
+    date:['rose-orange-spritz','橙花桃红小气泡','把冰镇的桃红起泡酒沿杯壁慢慢倒下，最后拧一片橙皮，让橙香乘着气泡浮上来。'],
+    solo:['ruby-vermouth','橙灯石榴汤力','先把石榴汁和甜味美思搅匀，再添冰镇汤力水。轻拧橙皮，第一口就有了橙香。'],
+    party:['pineapple-rum-cooler','菠萝朗姆雪花杯','先把朗姆酒、菠萝汁和青柠汁调匀。等大家到齐再加冰和苏打水，每杯都有刚冒出的气泡。']
   };
   const buttons = Array.from(document.querySelectorAll('[data-scene]'));
   const slider = document.createElement('span');
@@ -112,13 +114,13 @@
   select(current);
   const feedback=$('#feedback');
   buttons.forEach((btn,index)=>btn.addEventListener('click',async()=>{
-    const ticket=++seq, scene=btn.dataset.scene, [id,name]=drinks[scene];
+    const ticket=++seq, scene=btn.dataset.scene, [id,name,note]=drinks[scene];
     select(index);
     feedback.hidden=true;
     switcher.removeAttribute('aria-busy');
     if(index===current) return;
     switcher.setAttribute('aria-busy','true');
-    const timer=setTimeout(()=>{feedback.textContent='正在取出「'+name+'」的插画…';feedback.hidden=false;},550);
+    const timer=setTimeout(()=>{if(ticket!==seq)return;feedback.textContent='正在取出「'+name+'」的插画…';feedback.hidden=false;},550);
     try{
       const next=await Promise.all(['recipes','postcards'].map(async folder=>{
         const img=new Image();
@@ -147,6 +149,7 @@
         image.alt=name+(i?'的明信片插画':'的配方图');
       });
       $('#name').textContent=name;
+      $('#flavor-note').textContent=note;
       $('#deep').href='./?flavor=fruit&level=light&scene='+scene+'&version=original#recipe-panel';
       play($('#name'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],410);
       feedback.hidden=true;
@@ -169,7 +172,7 @@
     const image=links[index].querySelector('img');
     large.src=image.src;
     large.alt=image.alt;
-    $('.other').textContent=index?'查看配方纪念卡':'查看社交明信片';
+    $('.other').textContent=index?'查看配方纪念卡':'查看圣诞明信片';
     if(!viewer.open) viewer.showModal();
     play(large,[{transform:'perspective(900px) rotateY('+(index?-36:36)+'deg) scale(.89)',opacity:.3},{transform:'none',opacity:1}],520);
   }

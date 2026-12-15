@@ -6,15 +6,15 @@
 
 今年圣诞，微醺 have fun！
 
-想给自己留一张调饮配方，还是想把今晚的心情寄给一个人？选好口味、度数和场合，揭晓一杯饮品。手头缺材料，切到家用或便利店版。想分享，写一句祝福，保存明信片。
+点亮圣诞树，挑一款喜欢的味道。按口味、度数和场合选一杯，用手边的材料动手调。喜欢这次的搭配，就把它存成一张圣诞明信片。
 
 **64 款饮品**，其中 16 款无酒精。每款有 3 份材料表、2 幅场景插画。无需登录，打开浏览器即可体验。
 
-## 从选一杯到送一杯
+## 从选一杯到调一杯
 
 <table>
 <tr><td width="33%"><img src="portfolio/choices.jpg" alt="三组偏好选项"></td><td width="33%"><img src="portfolio/drink.jpg" alt="橙灯石榴汤力配方"></td><td width="33%"><img src="portfolio/wish.jpg" alt="明信片预览与自写祝福"></td></tr>
-<tr><td>01　选口味、度数和场合</td><td>02　按手头材料换配方</td><td>03　把祝福写进明信片</td></tr>
+<tr><td>01　选口味、度数和场合</td><td>02　按手头材料换配方</td><td>03　把今晚的味道留下来</td></tr>
 </table>
 
 <details>
@@ -32,7 +32,7 @@
 | 好友快到家了 | [红莓雪松气泡](https://wcshhh.github.io/Merry-Mixmas/?flavor=fruit&level=light&scene=friends&version=store#recipe-panel) | 便利店版 |
 | 今晚开了一瓶干红 | [橙灯石榴汤力](https://wcshhh.github.io/Merry-Mixmas/?flavor=fruit&level=light&scene=solo&version=home#recipe-panel) | 家用替代版 |
 
-## 设计案例 · 一杯酒，两种去处
+## 设计案例 · 把圣诞调进杯里
 
 最初的选择器换了场合也可能遇见同一杯。把场合纳入配方匹配后，四种口味 × 四档度数 × 四个场合，刚好组成一份 64 杯的酒单。点击生成才揭晓结果，保存按钮放在配方末尾。
 
@@ -43,7 +43,7 @@
 
 这杯的原版用红甜味美思。家里只有干红时，用橘皮香料红茶补香，用红糖糖浆补甜。三种材料表各自计算用量和估算度数。插画表现饮品主题，实物会随原料变化。
 
-**[在设计手记里切换四种场合，对照两套插画 →](https://wcshhh.github.io/Merry-Mixmas/story.html)**
+**[在设计手记里切换四种场合，试试不同的调法 →](https://wcshhh.github.io/Merry-Mixmas/story.html)**
 
 ## 实现与验证
 
